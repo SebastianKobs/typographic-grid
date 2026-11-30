@@ -1,4 +1,4 @@
-/* The page's colours: every colour the stylesheets use is one of these tokens. Swap this file for another theme.
+/* The page's fonts and colours: every font and colour the stylesheets use is one of these tokens. Swap this file for another theme.
    One colour can't follow: the tick of a checked checkbox is drawn in a data URL, which can't read a token
    (written out in grid.css as the ground's #f7f7f7). */
 :root {
@@ -23,4 +23,13 @@
   --color-guide-half: #1f6fd1;
   /* the ink lightened, for an example in an empty field: a grey that still reads on the tint */
   --color-example: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  /* the fonts: the text, the headings (the text's font unless a theme gives them their own), and code.
+     A text font must have its ascent less its descent equal to its cap height, as Inter has, or be loaded with
+     ascent-override and descent-override that make it so (README, Fonts) */
+  --font-text: "Inter", sans-serif;
+  --font-heading: var(--font-text);
+  --font-code: "JetBrains Mono", monospace;
+  /* the weights of the text and of captions, notes and descriptions: each inside the text font's range */
+  --font-weight: 300;
+  --caption-weight: 220;
 }

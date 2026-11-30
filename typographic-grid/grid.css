@@ -1,10 +1,8 @@
-/* The page's base: body size, leading and weights; everything else derives from them.
-   Each element's own choices are utility classes, at the end. */
+/* The page's base: body size and leading; everything else derives from them, and from the fonts and weights of
+   theme.css. Each element's own choices are utility classes, at the end. */
 :root {
   --font-size: 16;
   --line-height: 1.5;
-  --font-weight: 300;
-  --caption-weight: 220;
   /* small text, a step down the √2 scale from the body size (about 11.3px at 16px), on the body's lines; the ratio on
      its own too, for a picture drawn in its own units that scales with the unit already */
   --small-ratio: 1.414;
@@ -61,7 +59,7 @@ body {
   margin: 0;
   background: var(--color-ground);
   color: var(--color-ink);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-text);
 }
 
 .type-area {
@@ -147,7 +145,8 @@ ol.list > li::before { content: counter(list-item) "."; font-variant-numeric: ta
    its columns on the page's columns. One empty line above and below, as a paragraph keeps. */
 .table {
   /* the cells aren't trimmed (Firefox doesn't trim a table cell): each line box reaches past its capitals
-     and its baseline by half a line less half the cap height, as Inter's ascent less its descent is its cap height (as for the text area);
+     and its baseline by half a line less half the cap height, as the text font's ascent less its descent is its cap height
+     (Inter's is; for another font, README, Fonts);
      the table's margins take it back, so its box runs from the first capitals to the last baseline as a paragraph's */
   --cell-trim: calc((var(--line) - var(--body-cap)) / 2);
   grid-column: var(--col-start, 1) / span var(--col-span, var(--text-span));
@@ -245,11 +244,11 @@ a:focus-visible {
 /* shown closed too: the row is the menu on twelve columns */
 .menu details::details-content { content-visibility: visible; }
 
-/* Code: a monospace font, its cap height Inter's (both near 0.73 of the size), so at the text's size and weight
-   its capitals and baseline are the text's. In a line of text it takes no height of its own (its taller ascent
+/* Code: a monospace font, its cap height near the text font's (JetBrains Mono and Inter: both near 0.73 of the size),
+   so at the text's size and weight its capitals and baseline are the text's. In a line of text it takes no height of its own (its taller ascent
    and descent would otherwise push the line box apart), as a superscript doesn't. */
 code {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-code);
   font-size: 1em;
   font-weight: inherit;
   line-height: 0;
@@ -261,7 +260,7 @@ code {
   grid-column: var(--col-start, 1) / span var(--col-span, var(--text-span));
   align-self: start;
   margin: 0 0 var(--paragraph-margin);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-code);
   white-space: pre-wrap;
   tab-size: 2;
   text-box: trim-both cap alphabetic;
@@ -366,6 +365,8 @@ code {
   margin-top: calc(max(var(--nearest), var(--least)) - 1cap - var(--paragraph-margin) + var(--lines-above, 0) * var(--line));
   margin-bottom: calc(var(--rule-gap) + var(--to-next) - var(--body-cap));
 }
+/* a heading in the headings' font (theme.css; the text's font by default) */
+.heading { font-family: var(--font-heading); }
 /* A pull quote: a few words from the text, set larger, between two paragraphs. Sized, led and spaced
    as a heading is, so the paragraph after it lands on a full line; but it belongs to neither paragraph,
    so its margin is the same above and below: 3 half baselines, the empty line a paragraph keeps.

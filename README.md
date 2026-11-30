@@ -54,18 +54,34 @@ Fluid wins where a page has both classes. The reader switches each with its chec
 
 Pulled quotes and stacks take their room in the page margin from the window, so they fit at every size.
 
+## Fonts
+
+The page is set in Inter, with JetBrains Mono for code. The fonts are tokens in `theme.css`: `--font-text`, `--font-heading` (the text's font unless you give headings their own) and `--font-code`, with the weights `--font-weight` (the text) and `--caption-weight` (captions, notes and descriptions).
+
+Most of the grid follows a new font by itself: it measures the cap height of the font in use (`1cap`), and each text block is trimmed from its capitals to its baseline. One thing it can't measure is where a line box that isn't trimmed puts the baseline. A table cell (Firefox doesn't trim one) centres the capitals in its line only if the font's ascent less its descent is its cap height. Inter's is; most fonts' aren't, and their table rows then sit off the grid lines, by about 1px at 24px for Open Sans.
+
+To change the text font:
+
+1. **Read its metrics:** `python3 font-metrics.py <font file>` (it needs `pip install fonttools brotli`). It prints the ascent, the descent and the cap height, and, where they don't fit, the overrides that keep the sum of ascent and descent and make their difference the cap height.
+2. **Load the font with those overrides:** your own `@font-face` with `ascent-override`, `descent-override` and `line-gap-override: 0%`, for each style (normal and italic). The headings and code are trimmed or take no height of their own, so their fonts need no overrides.
+3. **Set the tokens:** `--font-text` (and `--font-heading` or `--font-code` if those change too), in your theme after `grid.css` or in `theme.css`. Set `--font-weight` and `--caption-weight` inside the font's weight range: Inter goes from 100, so captions can be lighter than 300; a font that starts at 300 needs the text a step heavier (400) to keep captions lighter.
+4. **Measure:** open `reference.html` with the font, and in the browser console run `measureBaselines()` (from `tools.js`) at 16, 20 and 24px (the Steps checkbox), in Chromium and in Firefox. It lists how far the baselines of paragraphs and table cells are from the grid lines. Inter's own result is the bar: up to about 0.6px for paragraphs and 0.9px for table cells. Lines more than 1px off are listed with their text (the poster in the margin is off on purpose).
+
+The browsers round the ascent and the descent to whole pixels, so at small sizes the overrides may change nothing: with Open Sans at 16px, the table rows stay up to 0.95px off (Inter 0.6px); at 24px the overrides take them from 1.3–1.8px to 0.6–0.8px.
+
 ## Files
 
 | File | Content |
 |---|---|
 | `index.html` | The showcase: an article about Swiss typography (Müller-Brockmann, Gerstner, Ruder) laid out on the grid, with its posters, a table and a form. |
 | `reference.html` | The reference page. Its text explains each element, in ASD-STE100 Simplified Technical English. |
-| `typographic-grid/theme.css` | The colours, as tokens on `:root`. Swap it for another theme. |
+| `typographic-grid/theme.css` | The fonts, the weights and the colours, as tokens on `:root`. Swap it for another theme. |
 | `typographic-grid/grid.css` | The grid and its elements: the base on `:root`, then each element, then utility classes. |
 | `typographic-grid/fx.css` | Effects laid on the grid, such as the hatch. |
 | `typographic-grid/grid.js` | What CSS cannot know: how many lines a heading wraps to, where a float's line box starts, the width of a drop cap's letter, the half baseline a box may need at its bottom, and where a hatch starts. |
 | `typographic-grid/tools.css` | Tools for looking at the grid: the grid shown over the page and over each composition, and the floating checkboxes (Grid, Fluid, Steps). Not needed in production: leave it out, with the checkboxes' `label` elements. |
-| `typographic-grid/tools.js` | Keeps the Fluid and Steps checkboxes one at a time. Not needed in production. |
+| `typographic-grid/tools.js` | Keeps the Fluid and Steps checkboxes one at a time, and `measureBaselines()` for the console (Fonts, above). Not needed in production. |
+| `font-metrics.py` | Reads a font's vertical metrics and prints the overrides that fit it to the grid (Fonts, above). |
 | `.github/workflows/pages.yml` | Deploys the page to GitHub Pages on each push to `main`, with the commit in the URLs of the stylesheets and the script, so a browser loads a new version at once. |
 
 ## Classes
