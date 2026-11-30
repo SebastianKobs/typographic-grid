@@ -8,6 +8,8 @@
   /* the one colour beside black: the title's rule, focus, errors, checked choices */
   --color-red: #da291c;
   --color-rule: var(--color-red);
+  /* an error message and its rule beside the field: the red, unless a theme whose accent isn't red gives errors a colour of their own */
+  --color-error: var(--color-rule);
   /* a field: text fields, boxes, badges */
   --color-tint: #e4e4e4;
   /* between the ink and the ground, opaque: a word behind another on black, as the back word of a poster */
