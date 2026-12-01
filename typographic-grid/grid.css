@@ -483,18 +483,22 @@ code {
 .quote::after { content: close-quote; }
 /* the quote's first letter, beside its hanging mark, in bold */
 .first-letter-bold::first-letter { font-weight: 700; }
-/* first in the flow: no margin above to keep, placed so the paragraph after it lands on a full line;
+/* first in the flow: no margin above to keep, its first baseline where a heading of one line has it, so a heading that
+   wraps starts on the same line; what its wrap adds beyond full lines (a half baseline for two lines of 1.5 lines) goes
+   below it, so the paragraph after it still lands on a full line;
    :where() keeps it as weak as a two-class selector, so the title-before-heading rule below wins */
 .type-area > .heading:where(:first-child),
 /* first in a text block as a grid at the top of the type area or of a part, column-top: as the page's first heading, so the
-   first headings of blocks side by side at the top stand on one line; on fewer columns only the first of these blocks is at
-   the top, the others follow it and keep a heading's own margin, as a block after other text does */
+   first headings of blocks side by side at the top stand on one line, also when one of them wraps; on fewer columns only the
+   first of these blocks is at the top, the others follow it and keep a heading's own margin, as a block after other text does */
 .text-block-grid.column-top:not(.text-block-grid.column-top ~ .text-block-grid.column-top) > .heading:where(:first-child) {
-  margin-top: mod(calc(-1 * (1cap + var(--inside) + var(--rule-gap) + var(--to-next))), var(--line));
+  margin-top: mod(calc(-1 * (1cap + var(--rule-gap) + var(--to-next))), var(--line));
+  margin-bottom: calc(var(--rule-gap) + var(--to-next) - var(--body-cap) + mod(calc(-1 * var(--inside)), var(--line)));
 }
 @media (width >= 992px) {
   .text-block-grid.column-top > .heading:where(:first-child) {
-    margin-top: mod(calc(-1 * (1cap + var(--inside) + var(--rule-gap) + var(--to-next))), var(--line));
+    margin-top: mod(calc(-1 * (1cap + var(--rule-gap) + var(--to-next))), var(--line));
+    margin-bottom: calc(var(--rule-gap) + var(--to-next) - var(--body-cap) + mod(calc(-1 * var(--inside)), var(--line)));
   }
 }
 /* a figure first in a type area or a text block, figure-first (a logo at the top of a page): its top edge where a first
@@ -1356,6 +1360,9 @@ small, .size-small { font-size: var(--small-size); }
   /* two text columns on 7 columns and fewer: a narrow-col-1 class in the first column, narrow-col-rest from the second to the edge */
   .narrow-col-1 { grid-column: 1 / span 1; }
   .narrow-col-rest { grid-column: 2 / -1; }
+  /* a heading at √2 (23px) on 7 columns and fewer, a size-sqrt2-1-below-12 class: for a title at φ (26px, 36px apart) that
+     wraps there, its lines a full line apart (24px), so its wrap adds no half baseline below it */
+  .size-sqrt2-1-below-12 { --heading-ratio: 1.414; }
 }
 /* a column span only on 7 columns, col-span-n-on-7: a layout of the text's span laid out again for it */
 @media (592px <= width < 992px) {
