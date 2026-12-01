@@ -128,6 +128,43 @@ body {
 .text-block-grid > * { --text-span: var(--block-span, var(--columns)); }
 .text-block-grid > :not([class*="col-start-"]) { --col-start: initial; }
 .text-block-grid > :not([class*="col-span-"]) { --col-span: initial; }
+/* A fold of a text block as a grid, fold: a details element whose content is the block's grid items, folded as the menu is.
+   Its summary is an icon (icon-2 icon-arrow-down, say) set right on the last baseline of the block's heading before it.
+   On 12 columns it is open and its summary hidden, as the menu's; fold-always folds it on each width (a sort, say) */
+.fold {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.fold::details-content { display: contents; }
+/* display: contents would show the content of a closed fold too */
+.fold:not([open])::details-content { display: none; }
+.fold > summary {
+  position: absolute;
+  position-anchor: --fold-title;
+  bottom: anchor(bottom);
+  right: anchor(right);
+  text-box: trim-both cap alphabetic;
+  list-style: none;
+  cursor: pointer;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:focus-visible {
+  outline: round(nearest, calc(var(--unit) / 8), 1px) solid var(--color-rule);
+  outline-offset: round(nearest, calc(var(--unit) / 8), 1px);
+}
+/* each block its own anchor, so two folds can stand in one row */
+.text-block-grid:has(> .fold) { anchor-scope: --fold-title; }
+.text-block-grid > .heading:has(+ .fold) { anchor-name: --fold-title; }
+/* open, an arrow points up, a plus is a cross */
+.fold[open] > summary .icon-arrow-down::before,
+.fold[open] > summary .icon-arrow-down.icon-after::after { rotate: 180deg; }
+.fold[open] > summary .icon-plus::before,
+.fold[open] > summary .icon-plus.icon-after::after { rotate: 45deg; }
+@media (width >= 992px) {
+  .fold:not(.fold-always) > summary { display: none; }
+  .fold:not(.fold-always)::details-content { display: contents; content-visibility: visible; }
+}
 
 /* A list: items of text, a mark in front of each, one line apart as the lines of a paragraph are, so every baseline
    is a grid line; one empty line above and below, as a paragraph keeps. Trimmed as a paragraph is, from the first
@@ -213,6 +250,15 @@ ol.list > li::before { content: counter(list-item) "."; font-variant-numeric: ta
 .row-gap-2 { --row-gap: 2; }
 /* numbers, and their heads, set right: the last digits stand in one vertical line */
 .table .align-right { text-align: right; }
+/* a table of labels and values whose label column is as wide as its labels, table-fit: for a table in a narrow box, where
+   whole columns would leave the values too little; a unit after the labels, as on 5 columns */
+.table.table-fit { table-layout: auto; }
+.table.table-fit col { width: auto; }
+.table.table-fit tbody > tr > :first-child {
+  width: 1%;
+  white-space: nowrap;
+  padding-right: var(--unit);
+}
 
 /* A link: the text's size, weight and line height, so no baseline moves; marked by a line below it, in the red
    of the rules and the focus, a rule's thickness (whole pixels, as a border), a rule's thickness below the baseline,
@@ -310,6 +356,19 @@ code {
 .icon-arrow-right { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 8H14M9 3l5 5-5 5'/%3E%3C/svg%3E"); }
 .icon-arrow-down { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M8 1V14M3 9l5 5 5-5'/%3E%3C/svg%3E"); }
 .icon-plus { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M8 1V15M1 8H15'/%3E%3C/svg%3E"); }
+.icon-sort { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M5 15V1M1 5l4-4 4 4M11 1v14M7 11l4 4 4-4'/%3E%3C/svg%3E"); }
+/* an icon two units large, icon-2: for a control of its own (a fold, a step through pictures), still centred on the capitals;
+   drawn with half the stroke, so it is as thin as an icon of one unit */
+.icon-2::before,
+.icon-2.icon-after::after {
+  width: calc(2 * var(--unit));
+  height: calc(2 * var(--unit));
+  vertical-align: calc(var(--body-cap) / 2 - var(--unit));
+}
+.icon-2.icon-arrow-right { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M1 8H14M9 3l5 5-5 5'/%3E%3C/svg%3E"); }
+.icon-2.icon-arrow-down { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M8 1V14M3 9l5 5 5-5'/%3E%3C/svg%3E"); }
+.icon-2.icon-plus { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M8 1V15M1 8H15'/%3E%3C/svg%3E"); }
+.icon-2.icon-sort { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M5 15V1M1 5l4-4 4 4M11 1v14M7 11l4 4 4-4'/%3E%3C/svg%3E"); }
 
 /* A drop cap: a large first letter, three lines deep: its capitals on the first line's capitals, its baseline on
    the third line's baseline. Its size set by its cap height, not its em: two lines and the text's cap height.
@@ -428,6 +487,9 @@ code {
 .type-area > .heading:where(:first-child) {
   margin-top: mod(calc(-1 * (1cap + var(--inside) + var(--rule-gap) + var(--to-next))), var(--line));
 }
+/* a figure first in a type area or a text block, figure-first (a logo at the top of a page): its top edge where a first
+   line's capitals would be, a line down, so its bottom edge and every baseline after it stay on the full lines */
+.figure.figure-first { margin-top: calc(var(--line) - var(--body-cap)); }
 /* A heading right after the title: the title ends its rule's band on a full line, and the heading
    takes the title's margin below from there to its capitals, the nearest distance that lands
    the paragraph after the heading on a full line, as a paragraph would sit there. */
@@ -531,6 +593,19 @@ code {
 .figure-image {
   height: var(--figure-height);
   background: var(--fill, var(--color-picture));
+}
+/* a real picture in a figure, or in a link in it: the figure's width and depth, cropped to it as the placeholder's field
+   is; :where() keeps it weak, so a picture's own class wins. A logo or a drawing keeps its own ratio, figure-contain,
+   set left in the figure */
+:where(.figure > img, .figure > a > img) {
+  display: block;
+  width: 100%;
+  height: var(--figure-height);
+  object-fit: cover;
+}
+:where(.figure-contain > img, .figure-contain > a > img) {
+  object-fit: contain;
+  object-position: left center;
 }
 
 /* A margin note: a few words in the columns beside the text, in register with it. The same size and line
@@ -909,6 +984,16 @@ textarea.field-input {
   margin: calc(var(--rule-above) - 2 * var(--line) + var(--body-cap) - var(--rule-thickness) / 2) 0
           calc(var(--rule-to-next) - var(--rule-above) - var(--body-cap) - var(--rule-thickness) / 2);
 }
+/* A rule that opens what comes after it, rule-opens: as the edge of a card or an entry above it, it belongs to the text after
+   it, as a heading does, so the margins are the other way round: the larger above the rule (3 half baselines by default),
+   the smaller below it (2), the next paragraph's first baseline still on a full line */
+.rule.rule-opens {
+  --rule-above: calc(var(--above-halves, 3) * var(--half));
+  --rule-nearest: round(nearest, calc(var(--rule-above) + var(--below-halves, 2) * var(--half) + var(--body-cap)), var(--line));
+  /* … but never so much that the margin below is larger than the margin above */
+  --rule-most: round(down, calc(2 * var(--rule-above) + var(--body-cap)), var(--line));
+  --rule-to-next: min(var(--rule-nearest), var(--rule-most));
+}
 
 /* A vertical rule before a heading, to mark what belongs together: centred one unit left of its column line,
    the middle of the gutter, from its capitals to its last baseline, in the title's rule's colour and thickness;
@@ -1249,6 +1334,12 @@ small, .size-small { font-size: var(--small-size); }
   .menu details:not([open])::details-content { content-visibility: hidden; }
   .menu details[open] > summary .icon::before,
   .menu details[open] > summary .icon::after { rotate: 45deg; }
+  /* a menu that doesn't fold, menu-open (plain links, no details): its links in one line from the left, as on 12 columns,
+     an em space apart, wrapping as words do; a paragraph's margin below it */
+  .menu.menu-open:not(:has(details)) { margin-bottom: var(--paragraph-margin); }
+  .menu.menu-open a,
+  .menu.menu-open a:not(:last-child) { display: inline; width: auto; margin: 0; }
+  .menu.menu-open a:not(:last-child) { margin-right: 1em; }
   /* two text columns on 7 columns and fewer: a narrow-col-1 class in the first column, narrow-col-rest from the second to the edge */
   .narrow-col-1 { grid-column: 1 / span 1; }
   .narrow-col-rest { grid-column: 2 / -1; }

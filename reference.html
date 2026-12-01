@@ -139,6 +139,9 @@
   <p class="paragraph">A rule divides the text and adds no picture. It belongs to the text before it, as a heading belongs to the text after it. Thus the ratio of the margins is the other way round: two half baselines above the rule, and near three below it. The rule is centred on a grid line, and the margin below it is never smaller than the margin above it. The length of the rule is a number of columns, and here it is the text width.</p>
   <hr class="rule">
   <p class="paragraph">Below the rule, the text continues on the grid. The rule is an eighth of a unit thick and has the colour of the text. Thus it shows a pause between two thoughts, not the start of a new section.</p>
+  <p class="paragraph">A rule can also open what comes after it, as the edge above each entry of a list: its class is rule-opens. Then the rule belongs to the text after it, as a heading does, and the larger margin is above the rule.</p>
+  <hr class="rule rule-opens">
+  <p class="paragraph">This paragraph begins after a rule that opens it. The rule is nearer to this paragraph than to the paragraph above, and this baseline is on a full line too.</p>
 
   <h2 class="heading size-phi-1 ratio-3-5 rule-left rule-ink" id="colour-areas">Each part of the page is on one grid: <br>the colour&nbsp;areas</h2>
   <p class="paragraph">A colour area is a picture with no content. Its width is a number of columns, and its top edge is at the cap line of the text beside it. Its bottom edge is on a grid line, as near to its ratio as possible. A colour area gives weight to a part of the page, shows where a section starts, or holds a row together. It uses the two colours of the page: the red of the rule below the title, and the black of the text.</p>
@@ -289,10 +292,28 @@
       </tbody>
     </table>
   </div>
+  <div class="box col-span-4">
+    <table class="table table-fit">
+      <tbody>
+        <tr><th scope="row">Columns</th><td>Twelve</td></tr>
+        <tr><th scope="row">Line</th><td>24 pixels</td></tr>
+        <tr><th scope="row">Gutter</th><td>Two units</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="paragraph">In a narrow box, whole columns leave the values too little room. The class table-fit makes the label column as wide as its labels, with one unit after them, and gives the values the rest.</p>
 
   <h2 class="heading size-phi-1 ratio-3-5" id="links">Each part of the page is on one grid: <br>the&nbsp;links</h2>
   <p class="paragraph">A link takes the reader to another part of the page or to another page. A link has the size, the weight and the line height of the text, so it does not move a baseline. A red line below the words shows the link, for example to the <a href="#boxes">boxes</a> or to the <a href="#tables">tables</a> above. The line is as thick as a thin rule, and its distance below the baseline is the same as its thickness. Where a letter goes below the baseline, the line has a gap.</p>
   <p class="paragraph">When the pointer is on a link, the words of the link are red. When the link has the focus, a red outline is around it. In a red box or a black box, the line below a link has the colour of the text of the box. A link that the reader used before looks the same as the other links.</p>
+
+  <nav class="menu menu-open" aria-label="Sections">
+    <a href="#headings">Headings</a>
+    <a href="#rules">Rules</a>
+    <a href="#tables">Tables</a>
+    <a href="#icons">Icons</a>
+  </nav>
+  <p class="paragraph">A menu with the class menu-open does not fold on fewer columns. Its links stay in one line from the left, an em space apart, and wrap as words do.</p>
 
   <h2 class="heading size-phi-1 ratio-3-5" id="code">Each part of the page is on one grid: <br>the&nbsp;code</h2>
   <p class="paragraph">Code is text for a computer, for example the name of a property such as <code>text-box</code> or of a class such as <code>.paragraph</code>. In a paragraph, code has a monospace font, in which each letter has the same width. The capital letters of this font have the same height as the capital letters of the text. Thus the code stays on the baseline, and the line height does not change.</p>
@@ -307,6 +328,7 @@
   <p class="paragraph">An arrow in front of a link shows where the link goes. For example, <a href="#forms"><span class="icon icon-arrow-down">the</span> form elements</a> are below this section. The icon has the colour of the text, so it becomes red with the words of the link when the pointer is on it.</p>
   <button class="button col-span-3" type="button"><span class="icon icon-plus">Add</span> a field</button>
   <p class="paragraph">In a button, the icon is in front of the word, at the same distance. The icon and the word together are in the middle of the button.</p>
+  <p class="paragraph">An icon for a sort shows an arrow up and an arrow down: <span class="icon icon-sort">sort</span>. An icon two units large, with the class icon-2, is a control of its own, for example the switch of a fold: <span class="icon icon-2 icon-arrow-down icon-after">Filter</span>. It is drawn with half the stroke, so its lines are as thin as the lines of an icon of one unit.</p>
 
   <h2 class="heading size-phi-1 ratio-3-5" id="dropcaps">Each part of the page is on one grid: <br>the drop&nbsp;caps</h2>
   <p class="paragraph"><span class="dropcap">A</span> drop cap is a large first letter at the start of a paragraph. A drop cap is three lines deep. Its top is at the cap line of the first line, and its baseline is on the baseline of the third line. Thus the height of its capital letter is two lines plus the height of a capital letter of the text. The font size of the drop cap comes from this height. The text beside the drop cap starts a whole number of half units from the left edge of the text, and at least half a unit to the right of the letter. Below the drop cap, the text has its full width again.</p>
@@ -613,6 +635,9 @@ the grid arrived. Could you send the second volume as well?</textarea>
   <div class="text-block-grid col-span-12">
     <aside class="text-block-grid col-start-9 col-span-4 row-start-1" aria-labelledby="text-blocks-search">
       <h3 class="heading size-phi-0 ratio-2-3" id="text-blocks-search">Search</h3>
+      <!-- a fold: on fewer columns closed, its arrow on the heading's line; on the full grid open -->
+      <details class="fold">
+        <summary aria-label="Show the search"><span class="icon icon-2 icon-arrow-down icon-after"></span></summary>
       <!-- the form stays for a screen reader; no-box: its fields are the block's grid items -->
       <form class="no-box" onsubmit="return false">
         <div class="field">
@@ -625,6 +650,7 @@ the grid arrived. Could you send the second volume as well?</textarea>
         </div>
         <button class="button col-span-text" type="submit">Search</button>
       </form>
+      </details>
     </aside>
     <div class="text-block-grid col-span-7">
       <h3 class="heading size-phi-0 ratio-2-3">Results</h3>
