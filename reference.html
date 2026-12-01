@@ -47,6 +47,7 @@
     <li><a href="#dropcaps">The drop caps</a></li>
     <li><a href="#badges">The badges</a></li>
     <li><a href="#forms">The form elements</a></li>
+    <li><a href="#text-blocks">The text blocks side by side</a></li>
     <li><a href="#effects">The effects</a></li>
     <li><a href="#full-width">A full-width example</a></li>
     <li><a href="#narrow-screens">The narrow screens</a></li>
@@ -606,6 +607,38 @@ the grid arrived. Could you send the second volume as well?</textarea>
   </div>
   <p class="paragraph">In a box, the fields, the squares and circles of the choices, and the second button have the colour of the page. Thus they show as openings in the grey. The padding at the sides is the same as in each other box: one column on the right and one unit less on the left. A field has a hard edge, and a narrower band of grey beside it looks like a thin frame.</p>
   <p class="paragraph">Below its last text field or button, the box adds two lines of grey. Below its last choice, it adds one and a half lines. Thus the padding below is never less than the padding above the first line of the box. The bottom edge of the box stays on a grid line.</p>
+  <h2 class="heading size-phi-1 ratio-3-5" id="text-blocks">Each part of the page is on one grid: <br>the text blocks side by&nbsp;side</h2>
+  <p class="paragraph">A text block as a grid is a part of the page with its own rows. Its elements stay on the columns of the page, and a tall element in one block does not move the elements of the block beside it. The column beside the text comes first in the HTML, so it comes first on fewer columns too; on the full grid it stands in the first row, beside the text.</p>
+  <!-- the parts in a block of their own, so the first row is theirs, not the page's -->
+  <div class="text-block-grid col-span-12">
+    <aside class="text-block-grid col-start-9 col-span-4 row-start-1" aria-labelledby="text-blocks-search">
+      <h3 class="heading size-phi-0 ratio-2-3" id="text-blocks-search">Search</h3>
+      <!-- the form stays for a screen reader; no-box: its fields are the block's grid items -->
+      <form class="no-box" onsubmit="return false">
+        <div class="field">
+          <label class="field-label" for="text-blocks-word">Word</label>
+          <input class="field-input" id="text-blocks-word" type="text" value="Gerstner">
+        </div>
+        <div class="field">
+          <label class="field-label" for="text-blocks-year">Year</label>
+          <input class="field-input" id="text-blocks-year" type="text" value="1964">
+        </div>
+        <button class="button col-span-text" type="submit">Search</button>
+      </form>
+    </aside>
+    <div class="text-block-grid col-span-7">
+      <h3 class="heading size-phi-0 ratio-2-3">Results</h3>
+      <p class="paragraph">This text block is seven columns wide, the search beside it four. Their first headings stand on one line, as the first heading of the page does. The fields of the search are one below the other, each as wide as its block.</p>
+      <figure class="figure figure-side col-start-1 col-span-3 aspect-3-2">
+        <div class="figure-image"></div>
+      </figure>
+      <div class="text-block col-start-4 col-span-4">
+        <p class="paragraph">Inside the block, a picture on its first three columns and a text block on the next four: the col- classes count from the block's first column.</p>
+      </div>
+      <p class="paragraph">The block ends with its last paragraph; the search beside it ends with its button. The next part of the page starts below the longer of the two.</p>
+    </div>
+  </div>
+
   <h2 class="heading size-phi-1 ratio-3-5" id="effects">Each part of the page is on one grid: <br>the&nbsp;effects</h2>
   <!-- a hanging stack left of its paragraph comes before it: the grid places left to right, so after it it'd drop a row -->
   <div class="figure-stack figure-hanging col-start-1 col-span-1 keep-start pull-left-1 hide-unpulled">

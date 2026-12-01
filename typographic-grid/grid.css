@@ -107,6 +107,27 @@ body {
   grid-column: var(--col-start, 1) / span var(--col-span, var(--text-span));
   align-self: start;
 }
+/* A text block as a grid, text-block-grid: a subgrid of the type area's columns over its span, its rows its own. Its elements
+   are grid items as in the type area (margins add up, never collapse), and two text blocks side by side don't share rows:
+   a tall element in one doesn't move the other's. Its col- classes count from its first column, and the text's span is its
+   span, so an element without a col- class spans the block. For a page of parts side by side: the text and the column
+   beside it, each with its own flow, each on the page's columns. */
+.text-block-grid {
+  --block-span: var(--col-span, var(--text-span));
+  grid-column: var(--col-start, 1) / span var(--block-span, var(--text-span));
+  display: grid;
+  grid-template-columns: subgrid;
+  align-self: start;
+  align-content: start;
+}
+/* a text block as a grid inside one, with no col-span class, spans the block it is in: its span inherited, not taken from
+   the text's span, which inside a block is that block's own (a cycle) */
+.text-block-grid > .text-block-grid:not([class*="col-span-"]) { --block-span: inherit; }
+/* its elements span it unless a col- class says otherwise, and don't take its own place: its col- classes are reset unless
+   the element has its own. Outside any block the span is the page's columns */
+.text-block-grid > * { --text-span: var(--block-span, var(--columns)); }
+.text-block-grid > :not([class*="col-start-"]) { --col-start: initial; }
+.text-block-grid > :not([class*="col-span-"]) { --col-span: initial; }
 
 /* A list: items of text, a mark in front of each, one line apart as the lines of a paragraph are, so every baseline
    is a grid line; one empty line above and below, as a paragraph keeps. Trimmed as a paragraph is, from the first
@@ -1013,6 +1034,16 @@ textarea.field-input {
 .col-span-10 { --col-span: 10; }
 .col-span-11 { --col-span: 11; }
 .col-span-12 { --col-span: 12; }
+/* over the text's span: in a text block as a grid, over the block (a button, a box or a table as wide as its block) */
+.col-span-text { --col-span: var(--text-span); }
+/* the row of the grid: on the full grid only, as the columns are; an element later in the HTML that stands in the first row
+   beside what comes before it (a column beside the text that comes first on fewer columns, where the HTML's order holds) */
+@media (width >= 992px) {
+  .row-start-1 { grid-row: 1; }
+}
+/* no box of its own, no-box: the element stays for a screen reader (a form, a labelled group, an article), its children are
+   the grid's items as if it weren't there */
+.no-box { display: contents; }
 
 /* type size, × the body size: steps of φ (16, 26, 42, 68 at 16px, the Fibonacci sizes) or of √2 */
 .size-phi-0 { --heading-ratio: 1; }
@@ -1167,6 +1198,9 @@ small, .size-small { font-size: var(--small-size); }
   .col-span-8, .col-span-9, .col-span-10, .col-span-11, .col-span-12 { --col-span: 7; }
   /* a text block keeps the text's span */
   .text-block { --col-start: 1; --col-span: var(--text-span); }
+  /* a text block as a grid too, over the block it is in or the text's span, unless a keep-start or an -on-7 class lays it
+     out for 7 columns */
+  .text-block-grid:not(.keep-start, [class*="-on-7"]) { --col-start: 1; --block-span: inherit; }
   /* not beside a heading any more: a body line's capitals, no margin handed over */
   .figure.figure-side {
     --figure-cap: var(--body-cap);
@@ -1227,6 +1261,7 @@ small, .size-small { font-size: var(--small-size); }
   .col-span-4-on-7 { --col-span: 4; }
   .col-span-5-on-7 { --col-span: 5; }
   .col-span-6-on-7 { --col-span: 6; }
+  .col-span-7-on-7 { --col-span: 7; }
 }
 /* a figure stack's figures side by side on 7 columns, side-by-side-on-7: two columns each, a gutter apart,
    where one below the other they'd leave the columns beside them empty */
@@ -1289,6 +1324,14 @@ small, .size-small { font-size: var(--small-size); }
     border: round(nearest, calc(var(--unit) / 8), 1px) dashed var(--outline-color, var(--fill, var(--color-tint)));
   }
 }
+/* a column span only on 5 columns, col-span-n-on-5, as col-span-n-on-7: a layout laid out again for 5 columns */
+@media (432px <= width < 592px) {
+  .col-span-1-on-5 { --col-span: 1; }
+  .col-span-2-on-5 { --col-span: 2; }
+  .col-span-3-on-5 { --col-span: 3; }
+  .col-span-4-on-5 { --col-span: 4; }
+  .col-span-5-on-5 { --col-span: 5; }
+}
 /* on 5 columns only: a heading at φ (26px) where its size is too wide there, a size-phi-1-on-5 class,
    as a φ³ title that would run under a menu on its line: at φ² it still fills the line */
 @media (432px <= width < 592px) {
@@ -1302,6 +1345,13 @@ small, .size-small { font-size: var(--small-size); }
   .size-down-on-4 { --heading-ratio: 1.375; --heading-leading: 1.5; }
   :root { --columns: 4; --text-span: 4; }
   .col-span-5, .col-span-6, .col-span-7, .col-span-8, .col-span-9, .col-span-10, .col-span-11, .col-span-12 { --col-span: 4; }
+}
+/* a column span only on 4 columns, col-span-n-on-4 */
+@media (width < 432px) {
+  .col-span-1-on-4 { --col-span: 1; }
+  .col-span-2-on-4 { --col-span: 2; }
+  .col-span-3-on-4 { --col-span: 3; }
+  .col-span-4-on-4 { --col-span: 4; }
 }
 
 /* ---------- The text size on wide screens: fixed, in steps, or fluid ----------
