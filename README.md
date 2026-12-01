@@ -30,7 +30,7 @@ The grid steps down by whole columns; columns and gutters keep their widths, the
 | below 432px (down to 320px) | 4 | 288px |
 
 - From 7 columns down, side figures and margin notes follow their paragraph; a note anchored to a word goes inline, in italic and in parentheses.
-- From 7 columns down, a fold in a text block as a grid is closed, its icon on the line of the block's heading, and a menu with `menu-open` keeps its links in one line.
+- From 7 columns down, a fold in a text block as a grid is closed, its icon on the line of the block's heading, as high as the heading's lowercase letters, and a menu with `menu-open` keeps its links in one line.
 - From 7 columns down, a text block as a grid spans the text's columns, in the order of the HTML, unless a `keep-start` or an `-on-7` class lays it out for 7 columns.
 - A pull quote moves into the page margin only as far as its columns and a gutter fit there.
 - From 5 columns down, a picture inside a paragraph is at most 2 columns wide, tables size their columns by content with a unit between them, fields and buttons side by side wrap, and a box with no field or button is padded by two units at the sides, the marks of a list in a box hang in its padding, and a box with `outline-narrow` is a dashed outline instead of a field.

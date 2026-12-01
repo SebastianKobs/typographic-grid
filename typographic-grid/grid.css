@@ -147,6 +147,19 @@ body {
   text-box: trim-both cap alphabetic;
   list-style: none;
   cursor: pointer;
+  /* in its heading's font and size (each size- class of the heading passes its ratio here), so 1ex is the heading's
+     x-height */
+  font-family: var(--font-heading);
+  font-size: round(nearest, calc(var(--unit) * var(--heading-ratio, 1)), 1px);
+}
+/* the icon of a fold as high as its heading's lowercase letters, standing on the baseline the summary shares with the
+   heading, so it is centred on them: an m beside the heading, not a control of its own size (icon-2 has no effect here) */
+.fold > summary .icon::before,
+.fold > summary .icon.icon-after::after {
+  width: 1ex;
+  height: 1ex;
+  margin: 0;
+  vertical-align: baseline;
 }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary:focus-visible {
@@ -1148,17 +1161,19 @@ textarea.field-input {
 .no-box { display: contents; }
 
 /* type size, × the body size: steps of φ (16, 26, 42, 68 at 16px, the Fibonacci sizes) or of √2 */
-.size-phi-0 { --heading-ratio: 1; }
-.size-phi-1 { --heading-ratio: 1.618; }
-.size-phi-2 { --heading-ratio: 2.618; }
-.size-phi-3 { --heading-ratio: 4.236; }
-.size-phi-4 { --heading-ratio: 6.854; }
-.size-phi-5 { --heading-ratio: 11.09; }
-.size-phi-6 { --heading-ratio: 17.944; }
-.size-sqrt2-1 { --heading-ratio: 1.414; }
-.size-sqrt2-2 { --heading-ratio: 2; }
-.size-sqrt2-3 { --heading-ratio: 2.828; }
-.size-sqrt2-4 { --heading-ratio: 4; }
+/* each size also sets the summary of a fold after a heading of that size: the summary takes the heading's size, so the
+   icon in it measures the heading's lowercase letters */
+.size-phi-0, .heading.size-phi-0 + .fold > summary { --heading-ratio: 1; }
+.size-phi-1, .heading.size-phi-1 + .fold > summary { --heading-ratio: 1.618; }
+.size-phi-2, .heading.size-phi-2 + .fold > summary { --heading-ratio: 2.618; }
+.size-phi-3, .heading.size-phi-3 + .fold > summary { --heading-ratio: 4.236; }
+.size-phi-4, .heading.size-phi-4 + .fold > summary { --heading-ratio: 6.854; }
+.size-phi-5, .heading.size-phi-5 + .fold > summary { --heading-ratio: 11.09; }
+.size-phi-6, .heading.size-phi-6 + .fold > summary { --heading-ratio: 17.944; }
+.size-sqrt2-1, .heading.size-sqrt2-1 + .fold > summary { --heading-ratio: 1.414; }
+.size-sqrt2-2, .heading.size-sqrt2-2 + .fold > summary { --heading-ratio: 2; }
+.size-sqrt2-3, .heading.size-sqrt2-3 + .fold > summary { --heading-ratio: 2.828; }
+.size-sqrt2-4, .heading.size-sqrt2-4 + .fold > summary { --heading-ratio: 4; }
 /* small text in a line of the body's, as HTML's small element: side comments, fine print, a figure's labels */
 small, .size-small { font-size: var(--small-size); }
 
@@ -1362,7 +1377,7 @@ small, .size-small { font-size: var(--small-size); }
   .narrow-col-rest { grid-column: 2 / -1; }
   /* a heading at √2 (23px) on 7 columns and fewer, a size-sqrt2-1-below-12 class: for a title at φ (26px, 36px apart) that
      wraps there, its lines a full line apart (24px), so its wrap adds no half baseline below it */
-  .size-sqrt2-1-below-12 { --heading-ratio: 1.414; }
+  .size-sqrt2-1-below-12, .heading.size-sqrt2-1-below-12 + .fold > summary { --heading-ratio: 1.414; }
 }
 /* a column span only on 7 columns, col-span-n-on-7: a layout of the text's span laid out again for it */
 @media (592px <= width < 992px) {
@@ -1446,14 +1461,14 @@ small, .size-small { font-size: var(--small-size); }
 /* on 5 columns only: a heading at φ (26px) where its size is too wide there, a size-phi-1-on-5 class,
    as a φ³ title that would run under a menu on its line: at φ² it still fills the line */
 @media (432px <= width < 592px) {
-  .size-phi-1-on-5 { --heading-ratio: 1.618; }
+  .size-phi-1-on-5, .heading.size-phi-1-on-5 + .fold > summary { --heading-ratio: 1.618; }
 }
 
 /* 4 columns, below 432px: down to 320px, with a page margin of a unit */
 @media (width < 432px) {
   /* a heading of the next size down where 4 columns are too narrow for its longest line, a size-down-on-4 class:
      22px instead of 26, its leading raised to 1.5 so its lines keep their distance (36px) and any text beside them its baselines */
-  .size-down-on-4 { --heading-ratio: 1.375; --heading-leading: 1.5; }
+  .size-down-on-4, .heading.size-down-on-4 + .fold > summary { --heading-ratio: 1.375; --heading-leading: 1.5; }
   :root { --columns: 4; --text-span: 4; }
   .col-span-5, .col-span-6, .col-span-7, .col-span-8, .col-span-9, .col-span-10, .col-span-11, .col-span-12 { --col-span: 4; }
 }
