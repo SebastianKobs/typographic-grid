@@ -484,8 +484,17 @@ code {
 .first-letter-bold::first-letter { font-weight: 700; }
 /* first in the flow: no margin above to keep, placed so the paragraph after it lands on a full line;
    :where() keeps it as weak as a two-class selector, so the title-before-heading rule below wins */
-.type-area > .heading:where(:first-child) {
+.type-area > .heading:where(:first-child),
+/* first in a text block as a grid at the top of the type area, column-top: as the page's first heading, so the first headings
+   of blocks side by side at the top stand on one line; on fewer columns only the first block is at the top, the others follow
+   it and keep a heading's own margin, as a block after other text does */
+.type-area > .text-block-grid.column-top:first-child > .heading:where(:first-child) {
   margin-top: mod(calc(-1 * (1cap + var(--inside) + var(--rule-gap) + var(--to-next))), var(--line));
+}
+@media (width >= 992px) {
+  .text-block-grid.column-top > .heading:where(:first-child) {
+    margin-top: mod(calc(-1 * (1cap + var(--inside) + var(--rule-gap) + var(--to-next))), var(--line));
+  }
 }
 /* a figure first in a type area or a text block, figure-first (a logo at the top of a page): its top edge where a first
    line's capitals would be, a line down, so its bottom edge and every baseline after it stay on the full lines */
