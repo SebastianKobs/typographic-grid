@@ -486,10 +486,10 @@ code {
 /* first in the flow: no margin above to keep, placed so the paragraph after it lands on a full line;
    :where() keeps it as weak as a two-class selector, so the title-before-heading rule below wins */
 .type-area > .heading:where(:first-child),
-/* first in a text block as a grid at the top of the type area, column-top: as the page's first heading, so the first headings
-   of blocks side by side at the top stand on one line; on fewer columns only the first block is at the top, the others follow
-   it and keep a heading's own margin, as a block after other text does */
-.type-area > .text-block-grid.column-top:first-child > .heading:where(:first-child) {
+/* first in a text block as a grid at the top of the type area or of a part, column-top: as the page's first heading, so the
+   first headings of blocks side by side at the top stand on one line; on fewer columns only the first of these blocks is at
+   the top, the others follow it and keep a heading's own margin, as a block after other text does */
+.text-block-grid.column-top:not(.text-block-grid.column-top ~ .text-block-grid.column-top) > .heading:where(:first-child) {
   margin-top: mod(calc(-1 * (1cap + var(--inside) + var(--rule-gap) + var(--to-next))), var(--line));
 }
 @media (width >= 992px) {
