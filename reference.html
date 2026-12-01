@@ -660,7 +660,12 @@ the grid arrived. Could you send the second volume as well?</textarea>
     </aside>
     <div class="text-block-grid col-span-7">
       <h3 class="heading size-phi-0 ratio-2-3">Results</h3>
-      <p class="paragraph">This text block is seven columns wide, the search beside it four. Their first headings stand on one line, as the first heading of the page does. The fields of the search are one below the other, each as wide as its block.</p>
+      <!-- fold-always: folded on each width, its icon on the heading's line, here the sort of the results -->
+      <details class="fold fold-always">
+        <summary aria-label="Show the sort"><span class="icon icon-2 icon-sort icon-after"></span></summary>
+        <p class="paragraph">Sort: <a href="#text-blocks">newest</a> · <a href="#text-blocks">oldest</a> · <a href="#text-blocks">by name</a></p>
+      </details>
+      <p class="paragraph">This text block is seven columns wide, the search beside it four. Their first headings stand on one line, as the first heading of the page does. The fields of the search are one below the other, each as wide as its block. The search folds on fewer columns (fold); the sort beside the heading folds on each width (fold fold-always).</p>
       <figure class="figure figure-side col-start-1 col-span-3 aspect-3-2">
         <div class="figure-image"></div>
       </figure>
