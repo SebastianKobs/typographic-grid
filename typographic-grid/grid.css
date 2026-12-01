@@ -1126,6 +1126,9 @@ textarea.field-input {
 @media (width >= 992px) {
   .row-start-1 { grid-row: 1; }
 }
+/* as high as its row, stretch: boxes side by side end on one line, the shorter one's field drawn down to it (a box draws its
+   field from its bottom edge, so it follows); alone in a row, it changes nothing */
+.stretch { align-self: stretch; }
 /* no box of its own, no-box: the element stays for a screen reader (a form, a labelled group, an article), its children are
    the grid's items as if it weren't there */
 .no-box { display: contents; }
