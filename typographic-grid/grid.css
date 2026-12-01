@@ -358,12 +358,13 @@ code {
 .icon-plus { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M8 1V15M1 8H15'/%3E%3C/svg%3E"); }
 .icon-sort { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M5 15V1M1 5l4-4 4 4M11 1v14M7 11l4 4 4-4'/%3E%3C/svg%3E"); }
 /* an icon two units large, icon-2: for a control of its own (a fold, a step through pictures), still centred on the capitals;
-   drawn with half the stroke, so it is as thin as an icon of one unit */
+   drawn with half the stroke, so it is as thin as an icon of one unit. Its margins take back the unit it is larger, so in a
+   line it takes the height of an icon of one unit and the line keeps its height (centred as one: the margins are even) */
 .icon-2::before,
 .icon-2.icon-after::after {
   width: calc(2 * var(--unit));
   height: calc(2 * var(--unit));
-  vertical-align: calc(var(--body-cap) / 2 - var(--unit));
+  margin-block: calc(var(--unit) / -2);
 }
 .icon-2.icon-arrow-right { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M1 8H14M9 3l5 5-5 5'/%3E%3C/svg%3E"); }
 .icon-2.icon-arrow-down { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M8 1V14M3 9l5 5 5-5'/%3E%3C/svg%3E"); }
