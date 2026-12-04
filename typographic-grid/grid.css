@@ -772,6 +772,15 @@ textarea.field-input {
   cursor: pointer;
 }
 .button:hover { color: var(--color-ground); background: var(--color-ink); }
+/* A link as a button, for a target the page can't post to: the browser centres the text of a <button> only, so the
+   link centres its own, across and down, as a <button> does; no link line, which in the field's colour would show
+   only on hover */
+a.button {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  text-decoration: none;
+}
 /* Buttons side by side: the row takes a button's place and margins, its buttons a gutter apart,
    so each starts on a column line. */
 .buttons {
