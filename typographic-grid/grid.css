@@ -1127,6 +1127,14 @@ a.button {
 /* A heading as the box's first line: its baseline is the box's first, taller capitals reach up into the field
    (the box's padding keeps this margin from collapsing with anything outside); its margin below keeps its ratio. */
 .box > .heading:first-child { margin-top: calc(var(--body-cap) - 1cap); }
+/* A narrow box, box-narrow: a box of a few columns beside the text (a side column of 3), where a column of padding on the
+   right leaves the text too narrow a measure. Padded by a unit at both sides, the text's measure all but two units; a
+   button in it as wide as the text. On the full grid only: from 7 columns down the box spans the text and keeps the
+   padding of a box */
+@media (width >= 992px) {
+  .box.box-narrow { padding-inline: var(--unit); }
+  .box-narrow > .button { width: auto; }
+}
 
 /* ---------- Utilities: one class, one effect, named for what it does ---------- */
 
