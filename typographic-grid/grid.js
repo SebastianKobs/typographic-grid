@@ -32,7 +32,9 @@ function alignFiguresToHeadings() {
     // where its first baseline falls between two full lines, as laid out: 0 or a half baseline
     // (measured: Firefox computes the same value as a registered property as 0)
     const half = parseFloat(getComputedStyle(block).lineHeight) / 2;
-    const firstBaseline = heading.getBoundingClientRect().top + capHeight - block.parentElement.getBoundingClientRect().top;
+    // counted from the type area's top, its first full line: a block's parent (a text block as a grid) need not start
+    // on a full line, it starts on its first capitals
+    const firstBaseline = heading.getBoundingClientRect().top + capHeight - block.closest(".type-area").getBoundingClientRect().top;
     const shift = (Math.round(firstBaseline / half) % 2) * half;
     for (const figure of figuresBeside(block)) {
       figure.style.setProperty("--beside-margin", style.marginTop);
